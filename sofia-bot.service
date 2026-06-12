@@ -1,0 +1,14 @@
+[Unit]
+Description=Sofia - Soporte SAP Business One | XAMAI
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/sofia-xamai
+EnvironmentFile=/opt/sofia-xamai/.env
+ExecStart=/opt/sofia-xamai/venv/bin/python3 sofia-bot.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
